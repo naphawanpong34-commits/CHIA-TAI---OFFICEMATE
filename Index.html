@@ -1,0 +1,364 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0C2340;--navy2:#163354;--gold:#BA7517;--gold-lt:#FAEEDA;--gold-mid:#EF9F27;
+  --teal:#0F6E56;--teal-lt:#E1F5EE;--teal-mid:#1D9E75;
+  --red-mid:#E24B4A;--red-lt:#FCEBEB;
+  --purple:#534AB7;--purple-lt:#EEEDFE;
+  --surface:#F8F7F4;--surface2:#FFFFFF;
+  --border:#E8E5DE;--border2:#D3D1C7;
+  --text1:#1A1A1A;--text2:#5F5E5A;--text3:#888780;
+}
+body{font-family:var(--font-sans);background:var(--surface);color:var(--text1);font-size:14px}
+.app{max-width:920px;margin:0 auto}
+
+.topbar{background:var(--navy);padding:0 16px;display:flex;align-items:center;gap:0}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 0;margin-right:16px;flex-shrink:0}
+.brand-logo{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--gold-mid);flex-shrink:0}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-text{display:flex;flex-direction:column}
+.brand-name{font-size:13px;font-weight:500;color:#fff;letter-spacing:0.5px;line-height:1.2}
+.brand-sub{font-size:10px;color:var(--gold-mid);letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}
+
+.nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+.nav button{padding:14px 11px;border:none;background:transparent;cursor:pointer;font-size:12px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:5px;border-bottom:2px solid transparent;white-space:nowrap;flex-shrink:0}
+.nav button:hover{color:rgba(255,255,255,0.9)}
+.nav button.active{color:#fff;border-bottom-color:var(--gold-mid)}
+.nav button i{font-size:14px}
+
+.content{padding:18px}
+.page{display:none}.page.active{display:block}
+.page-header{margin-bottom:16px}
+.page-header h2{font-size:17px;font-weight:500}
+.page-header p{font-size:12px;color:var(--text2);margin-top:2px}
+
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.metric{background:var(--surface2);border:0.5px solid var(--border);border-radius:12px;padding:12px 14px}
+.metric-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:16px}
+.metric-icon.navy{background:var(--navy);color:var(--gold-mid)}
+.metric-icon.teal{background:var(--teal-lt);color:var(--teal)}
+.metric-icon.red{background:var(--red-lt);color:var(--red-mid)}
+.metric-icon.gold{background:var(--gold-lt);color:var(--gold)}
+.metric-val{font-size:20px;font-weight:500;line-height:1}
+.metric-label{font-size:11px;color:var(--text3);margin-top:3px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.card{background:var(--surface2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.card-title i{font-size:15px;color:var(--gold)}
+.section-div{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
+.section-div span{font-size:10px;font-weight:500;color:var(--text3);letter-spacing:0.8px;text-transform:uppercase;white-space:nowrap}
+.section-div::before,.section-div::after{content:'';flex:1;height:0.5px;background:var(--border)}
+
+label{display:block;font-size:10px;font-weight:500;color:var(--text3);margin-bottom:4px;margin-top:10px;letter-spacing:0.4px;text-transform:uppercase}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:7px 10px;border:0.5px solid var(--border2);border-radius:8px;background:var(--surface2);color:var(--text1);font-size:12.5px;font-family:var(--font-sans)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 2px rgba(12,35,64,0.08)}
+textarea{resize:vertical;min-height:58px}
+input[readonly]{background:var(--surface);color:var(--text2)}
+
+.btn{padding:7px 14px;border:0.5px solid var(--border2);border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:500;font-family:var(--font-sans);color:var(--text2);background:var(--surface2);display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:var(--surface)}
+.btn-primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn-primary:hover{background:var(--navy2)}
+.btn-danger{background:var(--red-lt);color:var(--red-mid);border-color:rgba(226,75,74,0.2)}
+.btn-gold{background:var(--gold-lt);color:var(--gold);border-color:rgba(186,117,23,0.2)}
+.btn-sm{padding:3px 9px;font-size:11px}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:500}
+.badge-navy{background:rgba(12,35,64,0.08);color:var(--navy)}
+.badge-teal{background:var(--teal-lt);color:var(--teal)}
+.badge-gold{background:var(--gold-lt);color:var(--gold)}
+.badge-red{background:var(--red-lt);color:var(--red-mid)}
+.badge-purple{background:var(--purple-lt);color:var(--purple)}
+
+.filter-strip{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-end;background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.filter-strip .fi{flex:1;min-width:100px}
+.filter-strip label{margin-top:0}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+thead tr{background:var(--surface)}
+th{text-align:left;padding:8px 10px;font-size:10.5px;font-weight:500;color:var(--text3);letter-spacing:0.5px;text-transform:uppercase;border-bottom:0.5px solid var(--border)}
+td{padding:7px 10px;border-bottom:0.5px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface)}
+.img-preview{width:40px;height:40px;object-fit:cover;border-radius:7px;border:0.5px solid var(--border)}
+.img-ph{width:40px;height:40px;border-radius:7px;border:0.5px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:16px}
+.stock-bar{height:5px;border-radius:3px;background:var(--border);margin-top:4px;overflow:hidden}
+.stock-fill{height:100%;border-radius:3px}
+</style>
+
+<h2 class="sr-only">ระบบ CHIA TAI OFFICEMATE — Stock Management</h2>
+
+<div class="app">
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-logo">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAAwADADASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAggABgcFBAP/xAAvEAACAQMCBAQGAgMBAAAAAAABAgMEBREABgcSITETIkGBCBRCUYKRIzIVFkOh/8QAFwEAAwEAAAAAAAAAAAAAAAAABAUGA//EAC8RAAECAwQHCAMAAAAAAAAAAAECEQADBAUSMUEGEyEiMmGRFCNRUnFygbEVJFP/2gAMAwEAAhEDEQA/AHL0E0scMTyzSJHGgLM7sAFA7kk9hqTyxwwvNK6xxopZ2Y4CgdSSftpZtw3q/cbt11Nrt1e1o2XbnHjTtkCTrhWYfW7YPKnYDr30NU1IkgAB1HAQ7saxVWipa1rEuVLDrWcAMgBmTkM41W/cbeHNoqGp2vnzsqnDCjhaVR+Q8p9jqWHjbw5u9QtOt8+SlY4UVkLRKfyPlHudZqbfsPbFVS2qxcPZ9xVMgPNU3KJnLYHRmB8sQJ7ZUE+g9dXpeEO09y7fEl523SWeumHMhtqeA8AI7EDyse56jWH73Fu+m37ho+iz6tp3u3Ot3w+XjVIZY5okmhkSSNwGV1IIYHsQR3Gj0tFpuO5eA+8oLLeqqS5bPr3PgzYOIxnqyjrysuQWQdCDkddMpBLHNCk0TrJG6hkZTkMD1BB+2t6apE4EEMoYiFds2MqzlIWhYmSpgdCxgRmCMiMxlGd/Eld5rTwiuzU7FJKvw6QMD2V2Ab9qGHvrjcJdlT0/CmwPbainjkq6Z6irjni5lm8fBJBH9H8MCPmw2FJ6Z12fiStM124RXdadS8tJ4dWFA7rGwL/pSx9tcbhRvq2S8HrLFHfbNQ3KkhFI8VfWJCf4zy9ObPdeUg4I66HJArXV5dnXbDdEuZM0XCZAJ77ebHg3X5Y/MF/pENPZYrrZo6fbtXABDS/Lylpk5f4ynif9AeUKA3oB2xrywcOK64XivervdRPNThc1ctZKXWUgMFDBvKR5c4AGCMa+tLcyk1SYN9bUjSsroqxhVXCF1pGU5fw41bzF/XLKO5GCdBFd6v8AyFRc6XiDt2mqKiQtNTS3GmNMeU8qFcFmwUABzg9uuRo3Wo8wiX7BVfzV0MeXf1Dcb9wg3JZtyxE3WxRJXQSu3M2ACf7fV0Vxn7MM9dWn4bbvNduEVoaoYvLSeJSFie6oxC/pSo9tUjiLdbJaNh7huU24rBcL7cqZqIQ26oD8olwpjUcxIjReY9R1PU46AXf4bbRNaeEVoFQpSWr8SrKkdldiV/ahT76CBBrXR5dvXZFQuXMl6LlM8Ed8Lr48G83LD5jRJ4o5oXhlRZI3UqysMhgehBH20rnFzatbw8pjHT2Cmuu3DOXpZpYzIKfmZm5JB9LAtyhvqXAJBGmm0E0Uc0TxTRpJG4KsjDIYHuCD3Gt6qlFQlnY+MKrBtyZZM+9dvILOlyHbAgjAhyx5wp1hpdnX9I513Xsy2NkM9JWWYwEeUgoWL4YHIOQ3dRjGTkNxUWzrLGKibdmzrpNE3OkFDZzK0h5QOUlW5cHGfMen/mtwv3BLhzd6hqhrH8lKxyxo5miU/iPKPYalh4JcObRULULY/nZVOVNZM0qj8T5T7jSz8fPwZPq5+ouRpfZY7zWTfbdl9L3hzZ4xvg/tK48Rqyeru23rfTWNpmeWu8DkkkBOfCiPr9ub069ScDTUQxRwwpDEixxooVVUYCgdAAPtqQxRwxJFDGkcaAKqKoAUDsAB2Gj0zpaUU6WdzmYh7ft2Za8+/duIHCkEkDrmW24ekf/Z" alt="ปุ๊ยตรากระต่าย">
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">CHIA TAI</div>
+      <div class="brand-sub">OFFICEMATE</div>
+    </div>
+  </div>
+  <nav class="nav" role="navigation" aria-label="เมนูหลัก">
+    <button class="active" onclick="showPage('dashboard',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>ภาพรวม</button>
+    <button onclick="showPage('receive',this)"><i class="ti ti-package-import" aria-hidden="true"></i>รับเข้า</button>
+    <button onclick="showPage('issue',this)"><i class="ti ti-package-export" aria-hidden="true"></i>เบิกจ่าย</button>
+    <button onclick="showPage('stock',this)"><i class="ti ti-clipboard-data" aria-hidden="true"></i>สต๊อค</button>
+    <button onclick="showPage('items',this)"><i class="ti ti-list-details" aria-hidden="true"></i>รายการ</button>
+    <button onclick="showPage('report',this)"><i class="ti ti-report-analytics" aria-hidden="true"></i>รายงาน</button>
+  </nav>
+</div>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="page-header"><h2>ภาพรวมระบบ</h2><p>สรุปข้อมูลการรับเข้าและเบิกจ่ายทั้งหมด</p></div>
+  <div class="metrics" id="dash-metrics"></div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-donut" aria-hidden="true"></i>สัดส่วนรับเข้า vs เบิกจ่าย</div>
+      <div style="position:relative;height:190px"><canvas id="pieChart" role="img" aria-label="กราฟวงกลมสัดส่วน">ข้อมูลสัดส่วน</canvas></div>
+      <div id="pie-legend" style="display:flex;gap:12px;justify-content:center;margin-top:8px;font-size:11.5px;color:var(--text2)"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><i class="ti ti-chart-donut-3" aria-hidden="true"></i>สัดส่วนตามหมวดหมู่</div>
+      <div style="position:relative;height:190px"><canvas id="catChart" role="img" aria-label="กราฟหมวดหมู่">ข้อมูลหมวดหมู่</canvas></div>
+      <div id="cat-legend" style="display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:8px;font-size:11px;color:var(--text2)"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-activity" aria-hidden="true"></i>รายการเคลื่อนไหวล่าสุด</div>
+    <div class="table-wrap" id="recent-table"></div>
+  </div>
+</div>
+
+<!-- RECEIVE -->
+<div id="page-receive" class="page">
+  <div class="page-header"><h2>บันทึกรับเข้า</h2><p>บันทึกการรับสินค้าเข้าคลัง</p></div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-forms" aria-hidden="true"></i>ข้อมูลการรับเข้า</div>
+    <div class="section-div"><span>ข้อมูลเอกสาร</span></div>
+    <div class="grid3">
+      <div><label>คลังสินค้า</label><select id="rcv-warehouse"><option value="บางไทร">คลังบางไทร</option><option value="เพชรทองบ่อ">คลังเพชรทองบ่อ</option><option value="นครหลวง">คลังนครหลวง</option></select></div>
+      <div><label>วันที่รับเข้า</label><input type="date" id="rcv-date"></div>
+      <div><label>เลขที่เอกสาร INV</label><input type="text" id="rcv-inv" placeholder="INV-2025-0001"></div>
+    </div>
+    <div style="margin-top:10px"><label>ชื่อผู้รับเข้าสินค้า</label><input type="text" id="rcv-receiver" placeholder="ชื่อ-นามสกุล" style="max-width:300px"></div>
+    <div class="section-div"><span>รายการสินค้า</span></div>
+    <div class="grid3">
+      <div><label>รหัสรายการ</label><select id="rcv-item-code" onchange="onRcvSelect()"><option value="">-- เลือกรหัส --</option></select></div>
+      <div><label>ชื่อรายการ</label><input type="text" id="rcv-item-name" readonly></div>
+      <div><label>หมวดหมู่</label><input type="text" id="rcv-category" readonly></div>
+      <div><label>จำนวน</label><input type="number" id="rcv-qty" min="1" value="1"></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:14px;align-items:flex-start">
+      <div><label>รูปภาพสินค้า</label><div id="rcv-img-preview" style="margin-bottom:5px"></div><input type="file" id="rcv-img-file" accept="image/*" onchange="previewImg('rcv-img-file','rcv-img-disp')" style="font-size:11px;padding:3px"><img id="rcv-img-disp" style="display:none;width:68px;height:68px;object-fit:cover;border-radius:8px;margin-top:5px;border:0.5px solid var(--border)"></div>
+      <div style="flex:1"><label>หมายเหตุ</label><textarea id="rcv-note" placeholder="บันทึกเพิ่มเติม..."></textarea></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:7px">
+      <button class="btn btn-primary" onclick="saveReceive()"><i class="ti ti-device-floppy" aria-hidden="true"></i>บันทึกรับเข้า</button>
+      <button class="btn" onclick="clearRcv()"><i class="ti ti-refresh" aria-hidden="true"></i>ล้าง</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-history" aria-hidden="true"></i>ประวัติการรับเข้า</div>
+    <div class="filter-strip">
+      <div class="fi"><label>คลัง</label><select id="rcv-fwh" onchange="renderRcvTable()"><option value="">ทั้งหมด</option><option>บางไทร</option><option>เพชรทองบ่อ</option><option>นครหลวง</option></select></div>
+      <div class="fi"><label>หมวด</label><select id="rcv-fcat" onchange="renderRcvTable()"><option value="">ทั้งหมด</option></select></div>
+    </div>
+    <div class="table-wrap" id="receive-table"></div>
+  </div>
+</div>
+
+<!-- ISSUE -->
+<div id="page-issue" class="page">
+  <div class="page-header"><h2>บันทึกเบิกจ่าย</h2><p>บันทึกการเบิกสินค้าออกจากคลัง</p></div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-forms" aria-hidden="true"></i>ข้อมูลการเบิกจ่าย</div>
+    <div class="grid3">
+      <div><label>คลังสินค้า</label><select id="iss-warehouse"><option value="บางไทร">คลังบางไทร</option><option value="เพชรทองบ่อ">คลังเพชรทองบ่อ</option><option value="นครหลวง">คลังนครหลวง</option></select></div>
+      <div><label>วันที่เบิก</label><input type="date" id="iss-date"></div>
+      <div><label>รหัสรายการ</label><select id="iss-item-code" onchange="onIssSelect()"><option value="">-- เลือกรหัส --</option></select></div>
+      <div><label>ชื่อรายการ</label><input type="text" id="iss-item-name" readonly></div>
+      <div><label>จำนวนที่เบิก</label><input type="number" id="iss-qty" min="1" value="1"></div>
+      <div><label>ผู้เบิก</label><input type="text" id="iss-requester" placeholder="ชื่อผู้เบิก"></div>
+      <div><label>ผู้จ่าย</label><input type="text" id="iss-issuer" placeholder="ชื่อผู้จ่าย"></div>
+      <div><label>หมายเหตุ</label><input type="text" id="iss-note" placeholder="หมายเหตุ"></div>
+    </div>
+    <div id="iss-img-wrap" style="margin-top:10px;display:none"><label>รูปภาพสินค้า</label><img id="iss-item-img" style="width:68px;height:68px;object-fit:cover;border-radius:8px;border:0.5px solid var(--border)"></div>
+    <div style="margin-top:14px;display:flex;gap:7px">
+      <button class="btn btn-primary" onclick="saveIssue()"><i class="ti ti-device-floppy" aria-hidden="true"></i>บันทึกเบิกจ่าย</button>
+      <button class="btn" onclick="clearIss()"><i class="ti ti-refresh" aria-hidden="true"></i>ล้าง</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-history" aria-hidden="true"></i>ประวัติการเบิกจ่าย</div>
+    <div class="filter-strip">
+      <div class="fi"><label>คลัง</label><select id="iss-fwh" onchange="renderIssTable()"><option value="">ทั้งหมด</option><option>บางไทร</option><option>เพชรทองบ่อ</option><option>นครหลวง</option></select></div>
+      <div class="fi"><label>หมวด</label><select id="iss-fcat" onchange="renderIssTable()"><option value="">ทั้งหมด</option></select></div>
+    </div>
+    <div class="table-wrap" id="issue-table"></div>
+  </div>
+</div>
+
+<!-- STOCK -->
+<div id="page-stock" class="page">
+  <div class="page-header"><h2>เช็คสต๊อคคงเหลือ</h2><p>ยอดเริ่มต้น + รับเข้า − เบิกจ่าย = คงเหลือ</p></div>
+  <div class="filter-strip">
+    <div class="fi"><label>คลัง</label><select id="stk-wh" onchange="renderStock()"><option value="">ทั้งหมด</option><option>บางไทร</option><option>เพชรทองบ่อ</option><option>นครหลวง</option></select></div>
+    <div class="fi"><label>หมวดหมู่</label><select id="stk-cat" onchange="renderStock()"><option value="">ทั้งหมด</option></select></div>
+    <button class="btn btn-gold" onclick="window.print()" style="margin-left:auto"><i class="ti ti-printer" aria-hidden="true"></i>พิมพ์</button>
+  </div>
+  <div id="stock-wrap"></div>
+</div>
+
+<!-- ITEMS -->
+<div id="page-items" class="page">
+  <div class="page-header"><h2>จัดการรายการสินค้า</h2><p>เพิ่ม แก้ไข หรือลบรายการ OFFICEMATE</p></div>
+  <div class="card">
+    <div class="card-title" id="itm-form-title"><i class="ti ti-circle-plus" aria-hidden="true"></i>เพิ่มรายการใหม่</div>
+    <div class="grid3">
+      <div><label>รหัสรายการ</label><input type="text" id="itm-code" placeholder="OFM-001"></div>
+      <div><label>ชื่อรายการ</label><input type="text" id="itm-name" placeholder="ชื่อสินค้า"></div>
+      <div><label>หมวดหมู่</label><select id="itm-cat"><option value="อุปกรณ์เครื่องเขียนสำนักงาน">อุปกรณ์เครื่องเขียนสำนักงาน</option><option value="อุปกรณ์ทำความสะอาด">อุปกรณ์ทำความสะอาด</option><option value="น้ำยา/เคมีทำความสะอาด">น้ำยา/เคมีทำความสะอาด</option><option value="วัตถุดิบเครื่องชง">วัตถุดิบเครื่องชง</option></select></div>
+      <div><label>หน่วย</label><input type="text" id="itm-unit" placeholder="ชิ้น / กล่อง / ลัง"></div>
+      <div><label>ยอดเริ่มต้น</label><input type="number" id="itm-init" value="0" min="0"></div>
+      <div><label>Min Stock</label><input type="number" id="itm-min" value="5" min="0"></div>
+      <div><label>Max Stock</label><input type="number" id="itm-max" value="100" min="0"></div>
+    </div>
+    <div style="margin-top:10px"><label>อัปโหลดรูปภาพ</label><input type="file" id="itm-img-file" accept="image/*" onchange="previewImg('itm-img-file','itm-img-disp')" style="font-size:11px;padding:3px"><img id="itm-img-disp" style="display:none;width:68px;height:68px;object-fit:cover;border-radius:8px;margin-top:5px;border:0.5px solid var(--border)"></div>
+    <div style="margin-top:14px;display:flex;gap:7px">
+      <button class="btn btn-primary" onclick="saveItem()"><i class="ti ti-device-floppy" aria-hidden="true"></i>บันทึก</button>
+      <button class="btn" id="itm-cancel-btn" style="display:none" onclick="cancelEditItem()"><i class="ti ti-x" aria-hidden="true"></i>ยกเลิก</button>
+    </div>
+  </div>
+  <div class="card"><div class="card-title"><i class="ti ti-packages" aria-hidden="true"></i>รายการทั้งหมด</div><div class="table-wrap" id="items-table"></div></div>
+</div>
+
+<!-- REPORT -->
+<div id="page-report" class="page">
+  <div class="page-header"><h2>รายงานสรุป</h2><p>รายงานการรับเข้า-เบิกจ่ายตามช่วงเวลา คลัง และประเภท</p></div>
+  <div class="card">
+    <div class="card-title"><i class="ti ti-filter" aria-hidden="true"></i>กรองข้อมูล</div>
+    <div class="filter-strip" style="margin-bottom:0">
+      <div class="fi"><label>ปี</label><select id="rpt-year" onchange="renderReport()"></select></div>
+      <div class="fi"><label>เดือน</label><select id="rpt-month" onchange="renderReport()"><option value="">ทั้งปี</option><option value="1">ม.ค.</option><option value="2">ก.พ.</option><option value="3">มี.ค.</option><option value="4">เม.ย.</option><option value="5">พ.ค.</option><option value="6">มิ.ย.</option><option value="7">ก.ค.</option><option value="8">ส.ค.</option><option value="9">ก.ย.</option><option value="10">ต.ค.</option><option value="11">พ.ย.</option><option value="12">ธ.ค.</option></select></div>
+      <div class="fi"><label>คลัง</label><select id="rpt-wh" onchange="renderReport()"><option value="">ทั้งหมด</option><option>บางไทร</option><option>เพชรทองบ่อ</option><option>นครหลวง</option></select></div>
+      <div class="fi"><label>ประเภท</label><select id="rpt-type" onchange="renderReport()"><option value="">รับ+เบิก</option><option value="receive">รับเข้า</option><option value="issue">เบิกจ่าย</option></select></div>
+      <div class="fi"><label>หมวดหมู่</label><select id="rpt-cat" onchange="renderReport()"><option value="">ทั้งหมด</option><option>อุปกรณ์เครื่องเขียนสำนักงาน</option><option>อุปกรณ์ทำความสะอาด</option><option>น้ำยา/เคมีทำความสะอาด</option><option>วัตถุดิบเครื่องชง</option></select></div>
+      <button class="btn btn-gold" onclick="window.print()" style="align-self:flex-end"><i class="ti ti-printer" aria-hidden="true"></i>พิมพ์</button>
+    </div>
+  </div>
+  <div id="report-content"></div>
+</div>
+
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const CATS=['อุปกรณ์เครื่องเขียนสำนักงาน','อุปกรณ์ทำความสะอาด','น้ำยา/เคมีทำความสะอาด','วัตถุดิบเครื่องชง'];
+const CCOLORS=['#378ADD','#1D9E75','#D85A30','#BA7517'];
+const CSHORT=['เครื่องเขียน','ทำความสะอาด','น้ำยา/เคมี','เครื่องชง'];
+let items=JSON.parse(localStorage.getItem('ofm_items')||'[]');
+let rcvs=JSON.parse(localStorage.getItem('ofm_rcvs')||'[]');
+let isss=JSON.parse(localStorage.getItem('ofm_isss')||'[]');
+let editId=null,pieCI=null,catCI=null;
+
+function save(){localStorage.setItem('ofm_items',JSON.stringify(items));localStorage.setItem('ofm_rcvs',JSON.stringify(rcvs));localStorage.setItem('ofm_isss',JSON.stringify(isss));}
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');btn.classList.add('active');
+  if(id==='dashboard')renderDash();
+  if(id==='receive'){popItemSel('rcv-item-code');popCat('rcv-fcat');renderRcvTable();}
+  if(id==='issue'){popItemSel('iss-item-code');popCat('iss-fcat');renderIssTable();}
+  if(id==='stock'){popCat('stk-cat');renderStock();}
+  if(id==='items')renderItems();
+  if(id==='report'){buildYears();renderReport();}
+}
+
+function buildYears(){const s=document.getElementById('rpt-year'),c=new Date().getFullYear();s.innerHTML='';for(let y=c-5;y<=c+20;y++){const o=document.createElement('option');o.value=y;o.textContent=y+(y===c?' (ปัจจุบัน)':'');if(y===c)o.selected=true;s.appendChild(o);}}
+function popItemSel(id){const s=document.getElementById(id),v=s.value;s.innerHTML='<option value="">-- เลือกรหัส --</option>';items.forEach(it=>{const o=document.createElement('option');o.value=it.code;o.textContent=it.code+' – '+it.name;s.appendChild(o);});if(v)s.value=v;}
+function popCat(id){const s=document.getElementById(id);s.innerHTML='<option value="">ทั้งหมด</option>';CATS.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;s.appendChild(o);});}
+function previewImg(fin,fout){const f=document.getElementById(fin).files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const i=document.getElementById(fout);i.src=e.target.result;i.style.display='block';};r.readAsDataURL(f);}
+
+function onRcvSelect(){const c=document.getElementById('rcv-item-code').value,it=items.find(i=>i.code===c);document.getElementById('rcv-item-name').value=it?it.name:'';document.getElementById('rcv-category').value=it?it.category:'';const p=document.getElementById('rcv-img-preview');p.innerHTML=it&&it.img?`<img src="${it.img}" class="img-preview">`:'';} 
+function onIssSelect(){const c=document.getElementById('iss-item-code').value,it=items.find(i=>i.code===c);document.getElementById('iss-item-name').value=it?it.name:'';const w=document.getElementById('iss-img-wrap');if(it&&it.img){document.getElementById('iss-item-img').src=it.img;w.style.display='block';}else w.style.display='none';}
+
+function saveReceive(){
+  const wh=document.getElementById('rcv-warehouse').value,dt=document.getElementById('rcv-date').value,inv=document.getElementById('rcv-inv').value.trim(),rec=document.getElementById('rcv-receiver').value.trim(),code=document.getElementById('rcv-item-code').value,qty=parseInt(document.getElementById('rcv-qty').value)||0,note=document.getElementById('rcv-note').value.trim();
+  if(!dt||!inv||!rec||!code||qty<1){alert('กรุณากรอกข้อมูลที่จำเป็นให้ครบ');return;}
+  const it=items.find(i=>i.code===code),fi=document.getElementById('rcv-img-file').files[0];
+  function doSave(img){rcvs.push({id:Date.now(),warehouse:wh,date:dt,inv,receiver:rec,code,name:it?it.name:'',category:it?it.category:'',qty,note,img:img||it?.img||''});save();renderRcvTable();renderDash();alert('บันทึกรับเข้าเรียบร้อย');clearRcv();}
+  if(fi){const r=new FileReader();r.onload=e=>doSave(e.target.result);r.readAsDataURL(fi);}else doSave('');
+}
+function clearRcv(){['rcv-inv','rcv-receiver','rcv-note'].forEach(id=>document.getElementById(id).value='');document.getElementById('rcv-item-code').value='';document.getElementById('rcv-item-name').value='';document.getElementById('rcv-category').value='';document.getElementById('rcv-qty').value='1';document.getElementById('rcv-img-preview').innerHTML='';document.getElementById('rcv-img-file').value='';document.getElementById('rcv-img-disp').style.display='none';}
+
+function saveIssue(){
+  const wh=document.getElementById('iss-warehouse').value,dt=document.getElementById('iss-date').value,code=document.getElementById('iss-item-code').value,qty=parseInt(document.getElementById('iss-qty').value)||0,req=document.getElementById('iss-requester').value.trim(),iss=document.getElementById('iss-issuer').value.trim(),note=document.getElementById('iss-note').value.trim();
+  if(!dt||!code||qty<1||!req||!iss){alert('กรุณากรอกข้อมูลที่จำเป็นให้ครบ');return;}
+  const it=items.find(i=>i.code===code),stk=calcStock(code,wh);
+  if(qty>stk){alert(`สต๊อคไม่เพียงพอ คงเหลือ ${stk} ${it?it.unit:''}`);return;}
+  isss.push({id:Date.now(),warehouse:wh,date:dt,code,name:it?it.name:'',category:it?it.category:'',qty,requester:req,issuer:iss,note,img:it?.img||''});save();renderIssTable();renderDash();alert('บันทึกเบิกจ่ายเรียบร้อย');clearIss();
+}
+function clearIss(){['iss-item-code','iss-item-name','iss-qty','iss-requester','iss-issuer','iss-note'].forEach(id=>{const el=document.getElementById(id);el.value=el.type==='number'?'1':''});document.getElementById('iss-img-wrap').style.display='none';}
+
+function calcStock(code,wh=''){const r=rcvs.filter(x=>x.code===code&&(wh===''||x.warehouse===wh)).reduce((s,x)=>s+x.qty,0);const i=isss.filter(x=>x.code===code&&(wh===''||x.warehouse===wh)).reduce((s,x)=>s+x.qty,0);const it=items.find(x=>x.code===code);return(it?.initQty||0)+r-i;}
+function wbadge(wh){return{'บางไทร':'badge-navy','เพชรทองบ่อ':'badge-teal','นครหลวง':'badge-purple'}[wh]||'badge-navy';}
+
+function renderRcvTable(){const fw=document.getElementById('rcv-fwh').value,fc=document.getElementById('rcv-fcat').value;const d=rcvs.filter(r=>(fw===''||r.warehouse===fw)&&(fc===''||r.category===fc)).sort((a,b)=>b.id-a.id);const w=document.getElementById('receive-table');if(!d.length){w.innerHTML='<p style="color:var(--text3);font-size:12px;padding:10px 0">ยังไม่มีข้อมูล</p>';return;}w.innerHTML=`<table><thead><tr><th>รูป</th><th>วันที่</th><th>คลัง</th><th>INV</th><th>รหัส</th><th>รายการ</th><th>หมวด</th><th>จำนวน</th><th>ผู้รับ</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${d.map(r=>`<tr><td>${r.img?`<img src="${r.img}" class="img-preview">`:`<div class="img-ph"><i class="ti ti-photo"></i></div>`}</td><td>${r.date}</td><td><span class="badge ${wbadge(r.warehouse)}">${r.warehouse}</span></td><td style="font-size:10.5px;color:var(--text3)">${r.inv}</td><td style="font-size:10.5px;color:var(--text3)">${r.code}</td><td style="font-weight:500">${r.name}</td><td><span class="badge badge-gold" style="font-size:9.5px">${r.category.split('/')[0]}</span></td><td><span style="color:var(--teal-mid);font-weight:500">+${r.qty}</span></td><td>${r.receiver}</td><td style="color:var(--text3);font-size:11px">${r.note||'–'}</td><td><button class="btn btn-danger btn-sm" onclick="delRec('r',${r.id})" aria-label="ลบ"><i class="ti ti-trash"></i></button></td></tr>`).join('')}</tbody></table>`;}
+
+function renderIssTable(){const fw=document.getElementById('iss-fwh').value,fc=document.getElementById('iss-fcat').value;const d=isss.filter(r=>(fw===''||r.warehouse===fw)&&(fc===''||r.category===fc)).sort((a,b)=>b.id-a.id);const w=document.getElementById('issue-table');if(!d.length){w.innerHTML='<p style="color:var(--text3);font-size:12px;padding:10px 0">ยังไม่มีข้อมูล</p>';return;}w.innerHTML=`<table><thead><tr><th>รูป</th><th>วันที่</th><th>คลัง</th><th>รหัส</th><th>รายการ</th><th>หมวด</th><th>จำนวน</th><th>ผู้เบิก</th><th>ผู้จ่าย</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>${d.map(r=>`<tr><td>${r.img?`<img src="${r.img}" class="img-preview">`:`<div class="img-ph"><i class="ti ti-photo"></i></div>`}</td><td>${r.date}</td><td><span class="badge ${wbadge(r.warehouse)}">${r.warehouse}</span></td><td style="font-size:10.5px;color:var(--text3)">${r.code}</td><td style="font-weight:500">${r.name}</td><td><span class="badge badge-gold" style="font-size:9.5px">${r.category.split('/')[0]}</span></td><td><span style="color:var(--red-mid);font-weight:500">−${r.qty}</span></td><td>${r.requester}</td><td>${r.issuer}</td><td style="color:var(--text3);font-size:11px">${r.note||'–'}</td><td><button class="btn btn-danger btn-sm" onclick="delRec('i',${r.id})" aria-label="ลบ"><i class="ti ti-trash"></i></button></td></tr>`).join('')}</tbody></table>`;}
+
+function delRec(t,id){if(!confirm('ยืนยันการลบ?'))return;if(t==='r')rcvs=rcvs.filter(r=>r.id!==id);else isss=isss.filter(r=>r.id!==id);save();if(t==='r')renderRcvTable();else renderIssTable();renderDash();}
+
+function renderStock(){const fw=document.getElementById('stk-wh').value,fc=document.getElementById('stk-cat').value;const fil=items.filter(it=>(fc===''||it.category===fc));const w=document.getElementById('stock-wrap');if(!fil.length){w.innerHTML='<div class="card"><p style="color:var(--text3);font-size:12px">ยังไม่มีรายการ</p></div>';return;}const whs=fw?[fw]:['บางไทร','เพชรทองบ่อ','นครหลวง'];w.innerHTML=fil.map(it=>{const rows=whs.map(wh=>{const r=rcvs.filter(x=>x.code===it.code&&x.warehouse===wh).reduce((s,x)=>s+x.qty,0),i=isss.filter(x=>x.code===it.code&&x.warehouse===wh).reduce((s,x)=>s+x.qty,0),bal=(it.initQty||0)+r-i,pct=it.maxStock>0?Math.min(100,Math.round(bal/it.maxStock*100)):0;let st='';if(bal<=(it.minStock||0))st=`<span class="badge badge-red"><i class="ti ti-alert-triangle"></i> ต่ำกว่า Min</span>`;else if(bal>=(it.maxStock||9999))st=`<span class="badge badge-gold"><i class="ti ti-info-circle"></i> เกิน Max</span>`;else st=`<span class="badge badge-teal"><i class="ti ti-check"></i> ปกติ</span>`;const bc=bal<=(it.minStock||0)?'#E24B4A':bal>=(it.maxStock||9999)?'#BA7517':'#1D9E75';return `<tr><td><span class="badge ${wbadge(wh)}">${wh}</span></td><td style="color:var(--text3)">${it.initQty||0}</td><td style="color:var(--teal-mid);font-weight:500">+${r}</td><td style="color:var(--red-mid);font-weight:500">−${i}</td><td style="font-weight:500">${bal} <span style="color:var(--text3);font-size:10.5px">${it.unit||''}</span></td><td style="min-width:90px"><div style="font-size:10.5px;color:var(--text3)">${it.minStock||0}–${it.maxStock||0}</div><div class="stock-bar"><div class="stock-fill" style="width:${pct}%;background:${bc}"></div></div></td><td>${st}</td></tr>`;}).join('');return `<div class="card" style="margin-bottom:10px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:0.5px solid var(--border)">${it.img?`<img src="${it.img}" style="width:44px;height:44px;object-fit:cover;border-radius:7px;border:0.5px solid var(--border)">`:`<div class="img-ph"><i class="ti ti-photo"></i></div>`}<div><div style="font-weight:500;font-size:13px">${it.name}</div><div style="font-size:10.5px;color:var(--text3);margin-top:2px">${it.code} · <span class="badge badge-gold" style="font-size:9.5px">${it.category}</span></div></div></div><div class="table-wrap"><table><thead><tr><th>คลัง</th><th>เริ่มต้น</th><th>รับเข้า</th><th>เบิกออก</th><th>คงเหลือ</th><th>Min–Max</th><th>สถานะ</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;}).join('');}
+
+function saveItem(){const code=document.getElementById('itm-code').value.trim(),name=document.getElementById('itm-name').value.trim(),cat=document.getElementById('itm-cat').value,unit=document.getElementById('itm-unit').value.trim(),min=parseInt(document.getElementById('itm-min').value)||0,max=parseInt(document.getElementById('itm-max').value)||100,init=parseInt(document.getElementById('itm-init').value)||0;if(!code||!name){alert('กรุณากรอกรหัสและชื่อ');return;}const fi=document.getElementById('itm-img-file').files[0];function doSave(img){if(editId){const idx=items.findIndex(i=>i.id===editId);if(idx>=0)items[idx]={...items[idx],code,name,category:cat,unit,minStock:min,maxStock:max,initQty:init,img:img||items[idx].img};}else{if(items.find(i=>i.code===code)){alert('รหัสนี้มีอยู่แล้ว');return;}items.push({id:Date.now(),code,name,category:cat,unit,minStock:min,maxStock:max,initQty:init,img:img||''});}save();renderItems();cancelEditItem();alert(editId?'แก้ไขเรียบร้อย':'เพิ่มเรียบร้อย');}if(fi){const r=new FileReader();r.onload=e=>doSave(e.target.result);r.readAsDataURL(fi);}else doSave('');}
+
+function editItem(id){const it=items.find(i=>i.id===id);if(!it)return;editId=id;document.getElementById('itm-code').value=it.code;document.getElementById('itm-name').value=it.name;document.getElementById('itm-cat').value=it.category;document.getElementById('itm-unit').value=it.unit||'';document.getElementById('itm-min').value=it.minStock||0;document.getElementById('itm-max').value=it.maxStock||100;document.getElementById('itm-init').value=it.initQty||0;document.getElementById('itm-form-title').innerHTML='<i class="ti ti-edit"></i>แก้ไข: '+it.name;document.getElementById('itm-cancel-btn').style.display='inline-flex';if(it.img){const img=document.getElementById('itm-img-disp');img.src=it.img;img.style.display='block';}}
+function cancelEditItem(){editId=null;['itm-code','itm-name','itm-unit'].forEach(id=>document.getElementById(id).value='');document.getElementById('itm-min').value='5';document.getElementById('itm-max').value='100';document.getElementById('itm-init').value='0';document.getElementById('itm-img-file').value='';document.getElementById('itm-img-disp').style.display='none';document.getElementById('itm-form-title').innerHTML='<i class="ti ti-circle-plus"></i>เพิ่มรายการใหม่';document.getElementById('itm-cancel-btn').style.display='none';}
+function delItem(id){if(!confirm('ยืนยันการลบ?'))return;items=items.filter(i=>i.id!==id);save();renderItems();}
+function renderItems(){const w=document.getElementById('items-table');if(!items.length){w.innerHTML='<p style="color:var(--text3);font-size:12px;padding:10px 0">ยังไม่มีรายการ</p>';return;}w.innerHTML=`<table><thead><tr><th>รูป</th><th>รหัส</th><th>ชื่อรายการ</th><th>หมวดหมู่</th><th>หน่วย</th><th>เริ่มต้น</th><th>Min</th><th>Max</th><th></th></tr></thead><tbody>${items.map(it=>`<tr><td>${it.img?`<img src="${it.img}" class="img-preview">`:`<div class="img-ph"><i class="ti ti-photo"></i></div>`}</td><td style="font-size:10.5px;color:var(--text3)">${it.code}</td><td style="font-weight:500">${it.name}</td><td><span class="badge badge-gold" style="font-size:9.5px">${it.category.split('/')[0]}</span></td><td>${it.unit||'–'}</td><td>${it.initQty||0}</td><td>${it.minStock||0}</td><td>${it.maxStock||0}</td><td style="display:flex;gap:4px"><button class="btn btn-sm" onclick="editItem(${it.id})" aria-label="แก้ไข"><i class="ti ti-edit"></i></button><button class="btn btn-danger btn-sm" onclick="delItem(${it.id})" aria-label="ลบ"><i class="ti ti-trash"></i></button></td></tr>`).join('')}</tbody></table>`;}
+
+function renderDash(){
+  const tr=rcvs.reduce((s,r)=>s+r.qty,0),ti=isss.reduce((s,r)=>s+r.qty,0),low=items.filter(it=>calcStock(it.code)<(it.minStock||0)).length;
+  document.getElementById('dash-metrics').innerHTML=`<div class="metric"><div class="metric-icon navy"><i class="ti ti-packages"></i></div><div class="metric-val">${items.length}</div><div class="metric-label">รายการสินค้า</div></div><div class="metric"><div class="metric-icon teal"><i class="ti ti-package-import"></i></div><div class="metric-val" style="color:var(--teal-mid)">${tr}</div><div class="metric-label">รับเข้าสะสม</div></div><div class="metric"><div class="metric-icon red"><i class="ti ti-package-export"></i></div><div class="metric-val" style="color:var(--red-mid)">${ti}</div><div class="metric-label">เบิกจ่ายสะสม</div></div><div class="metric"><div class="metric-icon gold"><i class="ti ti-alert-triangle"></i></div><div class="metric-val" style="color:var(--gold)">${low}</div><div class="metric-label">ต่ำกว่าขั้นต่ำ</div></div>`;
+  if(pieCI){pieCI.destroy();pieCI=null;}
+  pieCI=new Chart(document.getElementById('pieChart').getContext('2d'),{type:'doughnut',data:{labels:['รับเข้า','เบิกจ่าย'],datasets:[{data:[tr,ti],backgroundColor:['#1D9E75','#E24B4A'],borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false}}}});
+  document.getElementById('pie-legend').innerHTML=`<span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#1D9E75"></span>รับเข้า ${tr}</span><span style="display:flex;align-items:center;gap:5px"><span style="width:9px;height:9px;border-radius:2px;background:#E24B4A"></span>เบิกจ่าย ${ti}</span>`;
+  const cd=CATS.map(c=>rcvs.filter(x=>x.category===c).reduce((s,x)=>s+x.qty,0)+isss.filter(x=>x.category===c).reduce((s,x)=>s+x.qty,0));
+  if(catCI){catCI.destroy();catCI=null;}
+  catCI=new Chart(document.getElementById('catChart').getContext('2d'),{type:'doughnut',data:{labels:CATS,datasets:[{data:cd,backgroundColor:CCOLORS,borderWidth:0,hoverOffset:4}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false}}}});
+  document.getElementById('cat-legend').innerHTML=CATS.map((c,i)=>`<span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:${CCOLORS[i]}"></span>${CSHORT[i]} ${cd[i]}</span>`).join('');
+  const rec=[...rcvs.map(r=>({...r,tt:'r'})),...isss.map(r=>({...r,tt:'i'}))].sort((a,b)=>b.id-a.id).slice(0,8);
+  document.getElementById('recent-table').innerHTML=rec.length?`<table><thead><tr><th>ประเภท</th><th>วันที่</th><th>คลัง</th><th>รายการ</th><th>จำนวน</th></tr></thead><tbody>${rec.map(r=>`<tr><td><span class="badge ${r.tt==='r'?'badge-teal':'badge-red'}">${r.tt==='r'?'รับเข้า':'เบิกจ่าย'}</span></td><td>${r.date}</td><td><span class="badge ${wbadge(r.warehouse)}">${r.warehouse}</span></td><td style="font-weight:500">${r.name}</td><td style="font-weight:500;color:${r.tt==='r'?'var(--teal-mid)':'var(--red-mid)'}">${r.tt==='r'?'+':'−'}${r.qty}</td></tr>`).join('')}</tbody></table>`:'<p style="color:var(--text3);font-size:12px;padding:10px 0">ยังไม่มีข้อมูล</p>';
+}
+
+function renderReport(){
+  const yr=parseInt(document.getElementById('rpt-year').value)||new Date().getFullYear(),mo=document.getElementById('rpt-month').value,wh=document.getElementById('rpt-wh').value,tp=document.getElementById('rpt-type').value,ct=document.getElementById('rpt-cat').value;
+  const thM=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  function fx(arr){return arr.filter(r=>{const d=new Date(r.date);return d.getFullYear()===yr&&(mo===''||d.getMonth()+1===parseInt(mo))&&(wh===''||r.warehouse===wh)&&(ct===''||r.category===ct);});}
+  const rd=tp===''||tp==='receive'?fx(rcvs):[],id=tp===''||tp==='issue'?fx(isss):[];
+  const tR=rd.reduce((s,r)=>s+r.qty,0),tI=id.reduce((s,r)=>s+r.qty,0);
+  const mL=mo?thM[parseInt(mo)-1]:'ทั้งปี';
+  let html=`<div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap"><div class="metric" style="flex:1;min-width:130px"><div class="metric-icon teal"><i class="ti ti-package-import"></i></div><div class="metric-val" style="color:var(--teal-mid)">${tR}</div><div class="metric-label">รับเข้า ${yr} ${mL}</div></div><div class="metric" style="flex:1;min-width:130px"><div class="metric-icon red"><i class="ti ti-package-export"></i></div><div class="metric-val" style="color:var(--red-mid)">${tI}</div><div class="metric-label">เบิกจ่าย ${yr} ${mL}</div></div></div>`;
+  if(tp===''||tp==='receive'){html+=`<div class="card"><div class="card-title" style="color:var(--teal)"><i class="ti ti-package-import"></i>รับเข้า — ${tR} หน่วย</div><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>คลัง</th><th>INV</th><th>รหัส</th><th>รายการ</th><th>หมวด</th><th>จำนวน</th><th>ผู้รับ</th></tr></thead><tbody>${rd.length?rd.map(r=>`<tr><td>${r.date}</td><td><span class="badge ${wbadge(r.warehouse)}">${r.warehouse}</span></td><td style="font-size:10.5px">${r.inv}</td><td style="font-size:10.5px">${r.code}</td><td>${r.name}</td><td style="font-size:10.5px">${r.category.split('/')[0]}</td><td style="color:var(--teal-mid);font-weight:500">+${r.qty}</td><td>${r.receiver}</td></tr>`).join(''):`<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:14px">ไม่มีข้อมูล</td></tr>`}</tbody></table></div></div>`;}
+  if(tp===''||tp==='issue'){html+=`<div class="card"><div class="card-title" style="color:var(--red-mid)"><i class="ti ti-package-export"></i>เบิกจ่าย — ${tI} หน่วย</div><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>คลัง</th><th>รหัส</th><th>รายการ</th><th>หมวด</th><th>จำนวน</th><th>ผู้เบิก</th><th>ผู้จ่าย</th></tr></thead><tbody>${id.length?id.map(r=>`<tr><td>${r.date}</td><td><span class="badge ${wbadge(r.warehouse)}">${r.warehouse}</span></td><td style="font-size:10.5px">${r.code}</td><td>${r.name}</td><td style="font-size:10.5px">${r.category.split('/')[0]}</td><td style="color:var(--red-mid);font-weight:500">−${r.qty}</td><td>${r.requester}</td><td>${r.issuer}</td></tr>`).join(''):`<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:14px">ไม่มีข้อมูล</td></tr>`}</tbody></table></div></div>`;}
+  document.getElementById('report-content').innerHTML=html;
+}
+
+function seedDemo(){if(items.length>0)return;items=[{id:1,code:'OFM-001',name:'ปากกาลูกลื่น',category:'อุปกรณ์เครื่องเขียนสำนักงาน',unit:'แท่ง',minStock:10,maxStock:100,initQty:50,img:''},{id:2,code:'OFM-002',name:'กระดาษ A4 80gsm',category:'อุปกรณ์เครื่องเขียนสำนักงาน',unit:'รีม',minStock:5,maxStock:50,initQty:20,img:''},{id:3,code:'CLN-001',name:'ไม้กวาด',category:'อุปกรณ์ทำความสะอาด',unit:'ด้าม',minStock:2,maxStock:20,initQty:5,img:''},{id:4,code:'CHM-001',name:'น้ำยาล้างจาน',category:'น้ำยา/เคมีทำความสะอาด',unit:'ขวด',minStock:3,maxStock:30,initQty:10,img:''},{id:5,code:'BRW-001',name:'กาแฟสำเร็จรูป',category:'วัตถุดิบเครื่องชง',unit:'ถุง',minStock:5,maxStock:40,initQty:15,img:''}];save();}
+
+document.getElementById('rcv-date').value=new Date().toISOString().split('T')[0];
+document.getElementById('iss-date').value=new Date().toISOString().split('T')[0];
+buildYears();seedDemo();renderDash();renderItems();
+</script>
